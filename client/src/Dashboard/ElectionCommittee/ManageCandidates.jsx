@@ -25,7 +25,7 @@ export default function ManageCandidates() {
 
       if (!committeeId) return;
 
-      const res = await axios.get(`http://localhost:5000/api/candidates?committeeId=${committeeId}`);
+      const res = await axios.get(`https://voxify-ia09.onrender.com/api/candidates?committeeId=${committeeId}`);
       setApplications(res.data);
       console.log(res.data)
     } catch (err) {
@@ -40,7 +40,7 @@ export default function ManageCandidates() {
 
     try {
       await axios.patch(
-        `http://localhost:5000/api/candidates/${id}`,
+        `https://voxify-ia09.onrender.com/api/candidates/${id}`,
         { status }
       );
 
@@ -61,7 +61,7 @@ export default function ManageCandidates() {
   const deleteCandidate = async (id) => {
     if (!window.confirm('Are you sure you want to delete this candidate?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/candidates/${id}`);
+      await axios.delete(`https://voxify-ia09.onrender.com/api/candidates/${id}`);
       await fetchApplications();
     } catch (err) {
       console.error('Error deleting candidate:', err);
@@ -152,7 +152,7 @@ export default function ManageCandidates() {
                   <td className="text-center">
                     {app.image ? (
                       <img
-                        src={`http://localhost:5000/uploads/candidates/${app.image}`}
+                        src={`https://voxify-ia09.onrender.com/uploads/candidates/${app.image}`}
                         alt="Candidate"
                         style={{ height: '60px', width: '60px', objectFit: 'cover', borderRadius: '50%' }}
                       />

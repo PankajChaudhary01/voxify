@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://voxify-ia09.onrender.com/api';
 
-const imgPath = "http://localhost:5000/uploads";
+const imgPath = "https://voxify-ia09.onrender.com/uploads";
 
 export default function Profile() {
   const [userData, setUserData] = useState(null);

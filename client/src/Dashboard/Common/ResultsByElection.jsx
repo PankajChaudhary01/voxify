@@ -22,10 +22,10 @@ export default function ResultsByElection() {
   useEffect(() => {
     async function fetchResults() {
       try {
-        const res = await axios.get(`http://localhost:5000/api/reviewers/results/${electionId}`);
+        const res = await axios.get(`https://voxify-ia09.onrender.com/api/reviewers/results/${electionId}`);
         setResults(res.data);
 
-        const electionRes = await axios.get(`http://localhost:5000/api/elections/elections/${electionId}`);
+        const electionRes = await axios.get(`https://voxify-ia09.onrender.com/api/elections/elections/${electionId}`);
         const electionData = electionRes.data;
 
         setElectionTitle(electionData.title);

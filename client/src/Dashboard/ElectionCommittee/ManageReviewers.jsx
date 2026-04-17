@@ -24,7 +24,7 @@ export default function ManageReviewers() {
     try {
       setLoading(true);
       const res = await axios.get(
-        `http://localhost:5000/api/reviewers?committeeId=${electionCommitteeId}`
+        `https://voxify-ia09.onrender.com/api/reviewers?committeeId=${electionCommitteeId}`
       );
       setReviewers(res.data);
     } catch {
@@ -44,7 +44,7 @@ export default function ManageReviewers() {
       setUpdatingId(id); // 🔥 start loading for this button
 
       await axios.patch(
-        `http://localhost:5000/api/reviewers/${id}`,
+        `https://voxify-ia09.onrender.com/api/reviewers/${id}`,
         { status }
       );
 
@@ -68,7 +68,7 @@ export default function ManageReviewers() {
 
     try {
       await axios.delete(
-        `http://localhost:5000/api/reviewers/${id}`
+        `https://voxify-ia09.onrender.com/api/reviewers/${id}`
       );
       fetchReviewers();
     } catch {
@@ -179,7 +179,7 @@ export default function ManageReviewers() {
                 <td>
                   {r.image ? (
                     <img
-                      src={`http://localhost:5000/uploads/reviewers/${r.image}`}
+                      src={`https://voxify-ia09.onrender.com/uploads/reviewers/${r.image}`}
                       alt="Reviewer"
                       style={{
                         width: 50,

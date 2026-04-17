@@ -6,7 +6,7 @@ export default function MyApplications() {
 
   const loadApplications = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/applications');
+      const response = await fetch('https://voxify-ia09.onrender.com/api/applications');
       if (!response.ok) throw new Error('Failed to fetch applications');
       const data = await response.json();
       setApplications(data);
@@ -23,7 +23,7 @@ export default function MyApplications() {
   const handleDelete = async id => {
     if (window.confirm('Are you sure you want to delete this application?')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/applications/${id}`, {
+        const response = await fetch(`https://voxify-ia09.onrender.com/api/applications/${id}`, {
           method: 'DELETE',
         });
         if (!response.ok) throw new Error('Failed to delete application');

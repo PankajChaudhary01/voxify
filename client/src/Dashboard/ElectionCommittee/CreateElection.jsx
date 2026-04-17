@@ -73,7 +73,7 @@ export default function CreateElection() {
 
     try {
       const response = await axios.post(
-        'http://localhost:5000/api/elections',
+        'https://voxify-ia09.onrender.com/api/elections',
         payload
       );
 

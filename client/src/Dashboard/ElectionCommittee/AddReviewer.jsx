@@ -63,7 +63,7 @@ const navigate=useNavigate();
       }
 
       await axios.post(
-        'http://localhost:5000/api/reviewers/register',
+        'https://voxify-ia09.onrender.com/api/reviewers/register',
         data,
         { headers: { 'Content-Type': 'multipart/form-data' } }
       );

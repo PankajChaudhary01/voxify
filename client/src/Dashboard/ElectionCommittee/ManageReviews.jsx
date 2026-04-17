@@ -8,7 +8,7 @@ export default function ManageReviews() {
 
   const fetchReviews = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/review');
+      const res = await axios.get('https://voxify-ia09.onrender.com/api/review');
       setReviews(res.data);
     } catch (err) {
       setError('Failed to load reviews');
@@ -25,7 +25,7 @@ export default function ManageReviews() {
     if (!window.confirm("Delete this review?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/review/${id}`);
+      await axios.delete(`https://voxify-ia09.onrender.com/api/review/${id}`);
       setReviews(prev => prev.filter(r => r._id !== id));
     } catch (err) {
       alert("Delete failed");

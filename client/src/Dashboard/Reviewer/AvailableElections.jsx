@@ -31,14 +31,14 @@ export default function AvailableElections() {
 
   useEffect(() => {
     if (!electionCommitteeId) return;
-    axios.get(`http://localhost:5000/api/reviewers/elections?electionCommitteeId=${electionCommitteeId}`)
+    axios.get(`https://voxify-ia09.onrender.com/api/reviewers/elections?electionCommitteeId=${electionCommitteeId}`)
       .then(res => setElections(res.data))
       .catch(() => setError('Failed to load elections.'));
   }, [electionCommitteeId]);
 
   useEffect(() => {
     if (!voterId) return;
-    axios.get(`http://localhost:5000/api/reviewers/${voterId}`)
+    axios.get(`https://voxify-ia09.onrender.com/api/reviewers/${voterId}`)
       .then(res => {
         setVotedElectionIds(res.data.hasVoted || []);
         setVoterStatus(res.data.status);
@@ -49,7 +49,7 @@ export default function AvailableElections() {
   useEffect(() => {
     if (!voterId) return;
 
-    axios.get(`http://localhost:5000/api/reviewers/my-reviews/${voterId}`)
+    axios.get(`https://voxify-ia09.onrender.com/api/reviewers/my-reviews/${voterId}`)
       .then(res => {
         const ids = res.data.map(r => r.candidate);
         setReviewedCandidates(ids);
@@ -63,7 +63,7 @@ export default function AvailableElections() {
     setLoadingCandidates(true);
     setSelectedElection(electionId);
     try {
-      const res = await axios.get(`http://localhost:5000/api/reviewers/elections/${electionId}/candidates`);
+      const res = await axios.get(`https://voxify-ia09.onrender.com/api/reviewers/elections/${electionId}/candidates`);
       setCandidates(res.data);
     } catch (err) {
       console.error('Failed to load candidates', err);
@@ -85,7 +85,7 @@ export default function AvailableElections() {
       // 🔥 Start loading for this specific candidate
       setReviewLoading(prev => ({ ...prev, [candidateId]: true }));
 
-      await axios.post('http://localhost:5000/api/reviewers/submit-review', {
+      await axios.post('https://voxify-ia09.onrender.com/api/reviewers/submit-review', {
         reviewer: voterId,
         candidate: candidateId,
         election: selectedElection,
@@ -111,7 +111,7 @@ export default function AvailableElections() {
   };
   const viewCandidateProfile = async (candidateId) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/candidates/candidateProfile/${candidateId}`);
+      const res = await axios.get(`https://voxify-ia09.onrender.com/api/candidates/candidateProfile/${candidateId}`);
       setSelectedCandidateDetails(res.data);
       setShowProfileModal(true);
     } catch (err) {
@@ -198,7 +198,7 @@ export default function AvailableElections() {
                   <div className="col-md-6 col-lg-4 mb-4" key={candidate._id}>
                     <div className="card border-0 shadow h-100" style={{ borderRadius: '16px', overflow: 'hidden' }}>
                       <img
-                        src={`http://localhost:5000/uploads/candidates/${candidate.image}`}
+                        src={`https://voxify-ia09.onrender.com/uploads/candidates/${candidate.image}`}
                         alt={candidate.fullName}
                         className="card-img-top"
                         style={{ height: '400px', objectFit: 'cover' }}
@@ -278,7 +278,7 @@ export default function AvailableElections() {
               <div className="modal-body">
                 <div className="text-center mb-4">
                   <img
-                    src={`http://localhost:5000/uploads/candidates/${selectedCandidateDetails.image}`}
+                    src={`https://voxify-ia09.onrender.com/uploads/candidates/${selectedCandidateDetails.image}`}
                     alt="Candidate"
                     className="img-fluid rounded"
                     style={{ maxHeight: '300px', objectFit: 'cover' }}

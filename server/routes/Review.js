@@ -91,7 +91,7 @@ module.exports = router;
 
 // get id from url and fetch data from id :-   const fetchAnalytics = async () => {
 //     try {
-//       const res = await axios.get('http://localhost:5000/api/review/ai-analytics');
+//       const res = await axios.get('https://voxify-ia09.onrender.com/api/review/ai-analytics');
 //       setData(res.data);
 //     } catch (err) {
 //       console.error("Failed to load analytics");

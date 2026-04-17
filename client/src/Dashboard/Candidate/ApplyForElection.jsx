@@ -10,7 +10,7 @@ export default function ApplyForElection() {
   const [upcomingElections, setUpcomingElections] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/elections/upcoming-elections')
+    fetch('https://voxify-ia09.onrender.com/api/elections/upcoming-elections')
       .then(res => res.json())
       .then(data => setUpcomingElections(data))
       .catch(console.error);
@@ -23,7 +23,7 @@ export default function ApplyForElection() {
   const handleSubmit = async e => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:5000/api/applications', {
+      const response = await fetch('https://voxify-ia09.onrender.com/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

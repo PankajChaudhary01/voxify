@@ -23,7 +23,7 @@ export default function ShowElections() {
       const user = storedUser ? JSON.parse(storedUser) : {};
       const committeeId = user?.id || '';
 
-      const res = await axios.get(`http://localhost:5000/api/elections/committee/${committeeId}`);
+      const res = await axios.get(`https://voxify-ia09.onrender.com/api/elections/committee/${committeeId}`);
       const filtered = res.data.filter(
         e => e.electionCommitteeId?.toString() === committeeId
       );
@@ -37,7 +37,7 @@ export default function ShowElections() {
   const deleteElection = async (id) => {
     if (window.confirm("Are you sure you want to delete this election?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/elections/${id}`);
+        await axios.delete(`https://voxify-ia09.onrender.com/api/elections/${id}`);
         fetchElections();
       } catch (err) {
         console.error('Error deleting:', err);
@@ -51,7 +51,7 @@ export default function ShowElections() {
 
   const saveChanges = async () => {
     try {
-      await axios.put(`http://localhost:5000/api/elections/${editElection._id}`, editElection);
+      await axios.put(`https://voxify-ia09.onrender.com/api/elections/${editElection._id}`, editElection);
       setEditElection(null);
       fetchElections();
     } catch (err) {

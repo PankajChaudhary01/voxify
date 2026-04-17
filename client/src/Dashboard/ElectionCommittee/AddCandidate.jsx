@@ -38,7 +38,7 @@ export default function AddCandidate() {
 
     // 🔥 Fetch elections for this committee
     axios
-      .get(`http://localhost:5000/api/elections/committee/${committeeId}`)
+      .get(`https://voxify-ia09.onrender.com/api/elections/committee/${committeeId}`)
       .then(res => {
         const filtered = res.data.filter(
           e =>
@@ -72,7 +72,7 @@ export default function AddCandidate() {
     Object.entries(formData).forEach(([key, value]) => data.append(key, value));
 
     try {
-      await axios.post('http://localhost:5000/api/candidates', data);
+      await axios.post('https://voxify-ia09.onrender.com/api/candidates', data);
       setSuccessMessage('Candidate registered successfully!');
       // Reset form except electionCommitteeId
       setFormData((prev) => ({

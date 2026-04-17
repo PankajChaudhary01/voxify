@@ -22,7 +22,7 @@ export default function AIAnalytics() {
   const fetchAnalytics = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/review/ai-analytics?electionId=${id}`
+        `https://voxify-ia09.onrender.com/api/review/ai-analytics?electionId=${id}`
       );
       setData(res.data);
     } catch (err) {

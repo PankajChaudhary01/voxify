@@ -52,7 +52,7 @@ export default function VoterIDCard() {
     try {
       setSending(true); // show "Sending..."
       const base64PDF = await generatePDFBase64();
-      await axios.post('http://localhost:5000/api/reviewers/send-Reviewerid', {
+      await axios.post('https://voxify-ia09.onrender.com/api/reviewers/send-Reviewerid', {
         email: voterData?.email,
         name: voterData?.fullName,
         pdfBase64: base64PDF,
@@ -105,7 +105,7 @@ export default function VoterIDCard() {
         <div className="row mt-3">
           <div className="col-12 col-sm-4 text-center mb-3 mb-sm-0">
             <img
-              src={`http://localhost:5000/uploads/Reviewers/${voterData?.image}`}
+              src={`https://voxify-ia09.onrender.com/uploads/Reviewers/${voterData?.image}`}
               alt="Voter"
               crossOrigin="anonymous"
               className="img-fluid rounded border border-dark"
@@ -157,7 +157,7 @@ export default function VoterIDCard() {
         <div style={{ display: 'flex', marginTop: '10px' }}>
           <div style={{ width: '30%', marginRight: '20px' }}>
             <img
-              src={`http://localhost:5000/uploads/Reviewers/${voterData?.image}`}
+              src={`https://voxify-ia09.onrender.com/uploads/Reviewers/${voterData?.image}`}
               alt="Voter"
               crossOrigin="anonymous"
               style={{

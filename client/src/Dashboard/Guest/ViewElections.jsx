@@ -8,7 +8,7 @@ export default function ViewElections() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/elections')
+    axios.get('https://voxify-ia09.onrender.com/api/elections')
       .then((res) => {
         setElections(res.data);
         setLoading(false);

@@ -19,7 +19,7 @@ export default function CandidateCampaigns() {
   useEffect(() => {
     if (candidateId) {
       axios
-        .get(`http://localhost:5000/api/campaigns/${candidateId}`)
+        .get(`https://voxify-ia09.onrender.com/api/campaigns/${candidateId}`)
         .then((res) => setCampaigns(res.data));
     }
   }, [candidateId]);
@@ -50,7 +50,7 @@ export default function CandidateCampaigns() {
     });
     Array.from(files).forEach((file) => formData.append('media', file));
 
-    await axios.post('http://localhost:5000/api/campaigns', formData);
+    await axios.post('https://voxify-ia09.onrender.com/api/campaigns', formData);
     alert('Campaign created successfully');
     window.location.reload();
   };
@@ -107,7 +107,7 @@ export default function CandidateCampaigns() {
             <div className="card border-0 shadow-sm h-100 rounded-4">
               {c.media && c.media.length > 0 && (
                 <img
-                  src={`http://localhost:5000/uploads/campaigns/${c.media[0]}`}
+                  src={`https://voxify-ia09.onrender.com/uploads/campaigns/${c.media[0]}`}
                   alt={c.title}
                   className="card-img-top rounded-top-4"
                   style={{ height: '200px', objectFit: 'cover' }}

@@ -19,8 +19,8 @@ export default function Results() {
 
   useEffect(() => {
       if (!electionCommitteeId) return;
-    // axios.get('http://localhost:5000/api/elections')
-    axios.get(`http://localhost:5000/api/reviewers/elections?electionCommitteeId=${electionCommitteeId}`)
+    // axios.get('https://voxify-ia09.onrender.com/api/elections')
+    axios.get(`https://voxify-ia09.onrender.com/api/reviewers/elections?electionCommitteeId=${electionCommitteeId}`)
       .then((res) => {
         // console.log(res.data)
         setElections(res.data);

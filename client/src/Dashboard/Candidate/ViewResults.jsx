@@ -22,7 +22,7 @@ export default function ViewResults() {
   useEffect(() => {
     if (!electionCommitteeId) return;
     axios
-      .get(`http://localhost:5000/api/candidates/elections?electionCommitteeId=${electionCommitteeId}`)
+      .get(`https://voxify-ia09.onrender.com/api/candidates/elections?electionCommitteeId=${electionCommitteeId}`)
       .then((res) => {
         setElections(res.data);
         setLoading(false);

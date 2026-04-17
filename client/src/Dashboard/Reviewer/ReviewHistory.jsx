@@ -9,7 +9,7 @@ export default function VotingHistory() {
   useEffect(() => {
     const fetchVotingHistory = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/reviewers/${voterId}/votingHistory`);
+        const res = await axios.get(`https://voxify-ia09.onrender.com/api/reviewers/${voterId}/votingHistory`);
         console.log(res);
         setHistory(res.data);
       } catch (err) {

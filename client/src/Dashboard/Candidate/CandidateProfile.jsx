@@ -11,7 +11,7 @@ export default function CandidateProfile() {
   useEffect(() => {
     const fetchCandidate = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/candidates/${id}`);
+        const res = await axios.get(`https://voxify-ia09.onrender.com/api/candidates/${id}`);
         setCandidate(res.data);
       } catch (err) {
         console.error("Error fetching candidate profile:", err);
@@ -37,7 +37,7 @@ export default function CandidateProfile() {
         <div className="row">
           <div className="col-md-5 text-center">
             <img
-              src={`http://localhost:5000/uploads/candidates/${candidate.image}`}
+              src={`https://voxify-ia09.onrender.com/uploads/candidates/${candidate.image}`}
               alt={candidate.fullName}
               className="img-fluid rounded"
               style={{ maxHeight: '400px', objectFit: 'cover' }}

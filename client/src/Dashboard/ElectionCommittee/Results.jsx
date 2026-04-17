@@ -19,7 +19,7 @@ export default function Results() {
       const user = storedUser ? JSON.parse(storedUser) : {};
       const committeeId = user?.id || '';
 
-      const res = await axios.get(`http://localhost:5000/api/elections/committee/${committeeId}`);
+      const res = await axios.get(`https://voxify-ia09.onrender.com/api/elections/committee/${committeeId}`);
       const filtered = res.data.filter(
         e => e.electionCommitteeId?.toString() === committeeId
       );

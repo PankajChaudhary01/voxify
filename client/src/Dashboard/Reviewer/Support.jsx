@@ -29,7 +29,7 @@ export default function Support() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/reviewers/contact", {
+      const response = await fetch("https://voxify-ia09.onrender.com/api/reviewers/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
