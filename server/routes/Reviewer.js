@@ -17,9 +17,10 @@ const { body, validationResult } = require('express-validator');
 const QRCode = require('qrcode');
 const nodemailer = require("nodemailer");
 const axios = require('axios');
+require('dotenv').config();
 
-const API_KEY = "AIzaSyAurLpo3rPxpy5lBJpfqLRnOfgUzUFlo7o";
-const MODEL_NAME = "gemini-2.5-flash";
+const API_KEY = process.env.API_KEY;
+const MODEL_NAME = process.env.MODEL_NAME || 'gemini-2.5-flash';
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`;
 
 // Multer setup for image upload
